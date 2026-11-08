@@ -59,6 +59,9 @@ extern float motor_speed_output;
 extern PID_TypeDef steering_angle_pid;
 extern float steering_angle_output;
 
+// 航向角环 - 位置式PD控制（输出即 zhuan_su）
+extern PID_TypeDef heading_pid;
+
 /**
  * @brief 初始化所有PID环的参数
  */

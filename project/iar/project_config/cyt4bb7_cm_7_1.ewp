@@ -374,6 +374,10 @@
                     <state>$PROJ_DIR$\..\..\..\libraries\zf_components</state>
                     <state>$PROJ_DIR$\..\..\user</state>
                     <state>$PROJ_DIR$\..\..\code</state>
+                    <state>$PROJ_DIR$\..\..\code\peripheral</state>
+                    <state>$PROJ_DIR$\..\..\code\driver</state>
+                    <state>$PROJ_DIR$\..\..\code\configuration</state>
+                    <state>$PROJ_DIR$\..\..\code\algorithm</state>
                 </option>
                 <option>
                     <name>CCStdIncCheck</name>

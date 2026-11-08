@@ -1,9 +1,9 @@
 #include "zf_common_headfile.h"
 
-uint32 servo1_duty = 4300;// 左前舵机中值，数值越小底盘越低，最低3550
-uint32 servo2_duty = 4900;// 左后舵机中值，数值越大底盘越低，最低5700
-uint32 servo3_duty = 4300;// 右后舵机中值，数值越小底盘越低，最低3500
-uint32 servo4_duty = 4900;// 右前舵机中值，数值越大底盘越低，最低5750
+uint32 servo1_duty = 4500;// 左前舵机中值，数值越小底盘越低，最低3500
+uint32 servo2_duty = 4500;// 右后舵机中值，数值越小底盘越低，最低3500
+uint32 servo3_duty = 4500;// 右前舵机中值，数值越大底盘越低，最低5700
+uint32 servo4_duty = 4500;// 左后舵机中值，数值越大底盘越低，最低5700
 
 // 运行标志位：0=电机锁定（安全），1=允许运行
 // 默认锁定，待初始化并确认安全后由软件显式解锁
@@ -59,10 +59,10 @@ void driver_motor_servo(float left_speed_xing, float right_speed_xing)
        else 
        {
            // 正常运行时的限制
-           if (dl > 5000.0f) dl = 5000.0f; 
-           if (dl < -5000.0f) dl = -5000.0f;
-           if (dr > 5000.0f) dr = 5000.0f; 
-           if (dr < -5000.0f) dr = -5000.0f;
+           if (dl > 4000.0f) dl = 4000.0f; 
+           if (dl < -4000.0f) dl = -4000.0f;
+           if (dr > 4000.0f) dr = 4000.0f; 
+           if (dr < -4000.0f) dr = -4000.0f;
        }
        
        int16 dutyL = (int16)dl;
@@ -80,25 +80,25 @@ void driver_motor_servo(float left_speed_xing, float right_speed_xing)
 //      int16 s3 = (int16)((int32)servo3_duty - (int32)(tmp3 >= 0.0f ? (tmp3 + 0.5f) : (tmp3 - 0.5f)));
 //      int16 s4 = (int16)((int32)servo4_duty + (int32)(tmp4 >= 0.0f ? (tmp4 + 0.5f) : (tmp4 - 0.5f)));
 
-       servo_motor_set_angle(1, (int16)(servo1_duty + target_left_outspeed + Servo_height));
-       servo_motor_set_angle(2, (int16)(servo2_duty + target_left_outspeed - Servo_height));
-       servo_motor_set_angle(3, (int16)(servo3_duty - target_right_outspeed + Servo_height));
-       servo_motor_set_angle(4, (int16)(servo4_duty - target_right_outspeed + Servo_height));
- 
+       servo_motor_set_angle(1, (int16)(servo1_duty - 1.5*target_left_outspeed - Servo_height));
+       servo_motor_set_angle(2, (int16)(servo2_duty + 1.5*target_left_outspeed + Servo_height));
+       servo_motor_set_angle(3, (int16)(servo3_duty + 1.5*target_right_outspeed - Servo_height));
+       servo_motor_set_angle(4, (int16)(servo4_duty - 1.5*target_right_outspeed + Servo_height));
+//         pwm_set_duty(SERVO_MOTOR_PWM1,4300);
 //      servo_motor_set_angle(1, servo1_duty);  
 //      servo_motor_set_angle(2, servo2_duty);  
 //      servo_motor_set_angle(3, servo3_duty);  
 //      servo_motor_set_angle(4, servo4_duty); 
       
    }
-   else        // run_falg == 0，停止状态         
-   {
-      small_driver_set_duty(0, 0);   // 电机占空比输出
+    else        // run_falg == 0，停止状态         
+    {
+       small_driver_set_duty(0, 0);   // 电机占空比输出
 
-      servo_motor_set_angle(1, servo1_duty); 
-      servo_motor_set_angle(2, servo2_duty);  
-      servo_motor_set_angle(3, servo3_duty);  
-      servo_motor_set_angle(4, servo4_duty);  
-   }
+       servo_motor_set_angle(1, servo1_duty); 
+       servo_motor_set_angle(2, servo2_duty);  
+       servo_motor_set_angle(3, servo3_duty);  
+       servo_motor_set_angle(4, servo4_duty);  
+    }
 
 }

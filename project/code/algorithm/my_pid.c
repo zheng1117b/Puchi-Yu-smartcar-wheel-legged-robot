@@ -5,6 +5,7 @@ PID_TypeDef motor_angular_velocity_pid;
 PID_TypeDef motor_angle_pid;
 PID_TypeDef motor_speed_pid;
 PID_TypeDef steering_angle_pid;
+PID_TypeDef heading_pid;
 
 // 定义输出值（浮点）
 float motor_angular_velocity_output = 0.0f;
@@ -90,14 +91,17 @@ float Incremental_PI_Compute(PID_TypeDef* pid, float setpoint, float measured_va
 void PID_All_Init(void)
 {
     // 电机角速度环 - 位置式PD控制参数
-    PID_Init(&motor_angular_velocity_pid, 1.4f, 0.0f, 0.0f, -10000.0f, 10000.0f); // 输出范围-10000到10000
+    PID_Init(&motor_angular_velocity_pid, 1.0f, 0.0f, 0.4f, -10000.0f, 10000.0f); // 输出范围-10000到10000
 
     // 电机角度环 - 位置式PD控制参数（一阶互补滤波参数相差四元数大概为22倍）
     PID_Init(&motor_angle_pid, 655.0f, 0.0f, 0.0f, -10000.0f, 10000.0f); // 输出范围-10000到10000
 
     // 电机速度环 - 位置式PD控制参数
-    PID_Init(&motor_speed_pid, 3.0f, 0.0f, 0.0f, -10000.0f, 10000.0f);
+    PID_Init(&motor_speed_pid, 2.5f, 0.0f, 0.0f, -10000.0f, 10000.0f);
 
     // 舵机角度环 - 增量式PI控制参数
-    PID_Init(&steering_angle_pid, 0.0f, 0.45f, 0.0f, -800.0f, 800.0f);
+    PID_Init(&steering_angle_pid, 0.0f, 0.4f, 0.0f, -800.0f, 800.0f);
+
+    // 航向角环 - 位置式PD控制参数（输出即 zhuan_su，限幅 ±800）
+    PID_Init(&heading_pid, 75.0f, 0.0f, 0.0f, -800.0f, 800.0f);
 }
